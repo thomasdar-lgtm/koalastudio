@@ -38,6 +38,7 @@ def partager(nom, mime, table):
     if not i: log('  introuvable dans la mediatheque',nom,r[:300]); return
     u=f'content://media/external/{table}/{i[1]}'
     log('partage',nom,sh(f'am start -a android.intent.action.SEND -t {mime} --eu android.intent.extra.STREAM {u} -n {P}/.MainActivity').strip().splitlines()[-1]); time.sleep(5)
+sh('settings put global hide_error_dialogs 1'); time.sleep(25); touche('Close app','Wait'); time.sleep(5)
 log('Android',sh('getprop ro.build.version.release').strip(),'installation',adb('install','studio.apk'))
 ouvrir(); photo('autorisation'); log('touche',touche("Autoriser l'accès","Autoriser l&apos;accès","Autoriser l&#39;accès")); time.sleep(3); photo('reglage-android'); log('  ',textes()[:8])
 sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow'); sh(f'am force-stop {P}'); ouvrir(); attendre('À publier'); photo('vide')
