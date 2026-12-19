@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -101,7 +102,7 @@ fun EcranVideos(etat: Etat, ajouter: () -> Unit) {
 
 @Composable
 private fun CarteVideo(etat: Etat, v: Video) {
-    Column(Modifier.clip(RoundedCornerShape(18.dp)).clickable { etat.ouverte = v.id }) {
+    Column(Modifier.clickable(remember { MutableInteractionSource() }, null) { etat.ouverte = v.id }) {
         Box(Modifier.fillMaxWidth().aspectRatio(9f / 13.5f).clip(RoundedCornerShape(18.dp)).border(1.dp, Trait, RoundedCornerShape(18.dp))) {
             Vignette(etat, v, Modifier.fillMaxSize())
             Text(

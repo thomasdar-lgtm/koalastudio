@@ -67,9 +67,10 @@ class Stock(private val ctx: Context, val dossier: File) {
         )
     }.getOrNull()
 
+    private val verrou = Any()
+
     /** Écrit à côté puis remplace, pour ne jamais laisser un carnet à moitié écrit. */
-    @Synchronized
-    fun enregistrer(c: Contenu) {
+    fun enregistrer(c: Contenu) = synchronized(verrou) {
         val o = JSONObject()
             .put("videos", JSONArray(c.videos.map { v ->
                 JSONObject().put("id", v.id).put("fichier", v.fichier).put("titre", v.titre).put("description", v.description)
@@ -134,6 +135,8 @@ class Stock(private val ctx: Context, val dossier: File) {
 
     fun fichierVignette(v: Video) = File(vignettes, "${v.id}-${v.octets}.jpg")
 
+    /** Une à la fois : extraire plusieurs images en même temps sature le décodeur vidéo. */
+    @Synchronized
     fun vignette(v: Video): Bitmap? {
         val f = fichierVignette(v)
         if (f.exists()) BitmapFactory.decodeFile(f.path)?.let { return it }

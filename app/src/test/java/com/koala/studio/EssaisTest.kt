@@ -96,7 +96,7 @@ class EssaisTest {
 
     // ---- Captures ----
 
-    private fun attendre() = repeat(10) { shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(120) }
+    private fun attendre() = repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(60)); Thread.sleep(120) }
 
     private fun ecran(capture: String? = null, f: (Etat) -> Unit) {
         val sc = ActivityScenario.launch(MainActivity::class.java)

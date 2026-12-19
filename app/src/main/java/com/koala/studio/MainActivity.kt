@@ -147,7 +147,7 @@ private fun Autoriser(demander: () -> Unit) {
         Spacer(Modifier.height(22.dp))
         Text("Un dossier pour tes vidéos", fontSize = 23.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
         Spacer(Modifier.height(10.dp))
-        Text("Koalastudio les range dans Movies/Koalastudio. Active « Autoriser l'accès à tous les fichiers », puis reviens ici.", color = Doux, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+        Text("Koalastudio les range dans Movies/⁠Koalastudio. Active « Autoriser l'accès à tous les fichiers », puis reviens ici.", color = Doux, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(24.dp))
         Bouton("Autoriser l'accès", Modifier.fillMaxWidth(), onClick = demander)
     }
