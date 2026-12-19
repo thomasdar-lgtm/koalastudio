@@ -1,0 +1,157 @@
+package com.koala.studio
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.media.MediaMetadataRetriever
+import android.net.Uri
+import android.provider.OpenableColumns
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.util.UUID
+
+data class Video(
+    val id: String,
+    val fichier: String,
+    val titre: String,
+    val description: String = "",
+    val episode: Int? = null,
+    val version: Int = 1,
+    val dureeMs: Long = 0,
+    val octets: Long = 0,
+    val ajout: Long = 0,
+    /** Date de publication, null tant qu'elle est à publier. */
+    val publiee: Long? = null,
+    /** Nom du .zip des fichiers sources (peut être commun à plusieurs vidéos). */
+    val sources: String? = null,
+    val vignetteMs: Long = 1500,
+)
+
+enum class EtatIdee { A_FAIRE, FAITE, ECARTEE }
+data class Idee(val id: String, val titre: String, val note: String, val etat: EtatIdee)
+data class Contenu(val videos: List<Video> = emptyList(), val idees: List<Idee> = Depart.idees)
+
+/** Tout est dans [dossier] (Movies/Koalastudio) : les vidéos, les .zip de sources et le carnet « koalastudio.json ». */
+class Stock(private val ctx: Context, val dossier: File) {
+    private val carnet = File(dossier, "koalastudio.json")
+    private val secours = File(dossier, "koalastudio.ancien.json")
+    private val vignettes = File(ctx.filesDir, "vignettes")
+
+    fun fichier(v: Video) = File(dossier, v.fichier)
+
+    /** Lit le carnet et ajoute les vidéos déposées à la main dans le dossier. */
+    fun charger(): Contenu {
+        dossier.mkdirs()
+        val lu = lire(carnet) ?: lire(secours) ?: Contenu()
+        val connus = lu.videos.map { it.fichier }.toSet()
+        val nouveaux = dossier.listFiles { f -> f.isFile && f.extension.lowercase() in VIDEOS && f.name !in connus }.orEmpty()
+            .sortedBy { it.name }.map { decrire(it) }
+        val tout = lu.copy(videos = nouveaux + lu.videos)
+        if (nouveaux.isNotEmpty()) enregistrer(tout)
+        return tout
+    }
+
+    private fun lire(f: File): Contenu? = runCatching {
+        val o = JSONObject(f.readText())
+        Contenu(
+            o.getJSONArray("videos").objets().map {
+                Video(
+                    it.getString("id"), it.getString("fichier"), it.getString("titre"), it.optString("description"),
+                    if (it.has("episode")) it.getInt("episode") else null, it.optInt("version", 1), it.optLong("dureeMs"), it.optLong("octets"),
+                    it.optLong("ajout"), if (it.has("publiee")) it.getLong("publiee") else null,
+                    if (it.has("sources")) it.getString("sources") else null, it.optLong("vignetteMs", 1500),
+                )
+            },
+            o.getJSONArray("idees").objets().map { Idee(it.getString("id"), it.getString("titre"), it.optString("note"), EtatIdee.valueOf(it.getString("etat"))) },
+        )
+    }.getOrNull()
+
+    /** Écrit à côté puis remplace, pour ne jamais laisser un carnet à moitié écrit. */
+    @Synchronized
+    fun enregistrer(c: Contenu) {
+        val o = JSONObject()
+            .put("videos", JSONArray(c.videos.map { v ->
+                JSONObject().put("id", v.id).put("fichier", v.fichier).put("titre", v.titre).put("description", v.description)
+                    .put("version", v.version).put("dureeMs", v.dureeMs).put("octets", v.octets).put("ajout", v.ajout).put("vignetteMs", v.vignetteMs)
+                    .apply { v.episode?.let { put("episode", it) }; v.publiee?.let { put("publiee", it) }; v.sources?.let { put("sources", it) } }
+            }))
+            .put("idees", JSONArray(c.idees.map { JSONObject().put("id", it.id).put("titre", it.titre).put("note", it.note).put("etat", it.etat.name) }))
+        dossier.mkdirs()
+        val neuf = File(dossier, "koalastudio.json.tmp")
+        neuf.writeText(o.toString(1))
+        if (lire(carnet) != null) { secours.delete(); carnet.renameTo(secours) }
+        if (!neuf.renameTo(carnet)) { carnet.delete(); check(neuf.renameTo(carnet)) { "Carnet impossible à enregistrer" } }
+    }
+
+    fun decrire(f: File): Video {
+        val n = Noms.lire(f.name)
+        val connu = n.episode?.let { Depart.episodes[it] }
+        val fiche = Fiche.lire(f)?.let { runCatching { JSONObject(it) }.getOrNull() }
+        return Video(
+            id = UUID.randomUUID().toString(), fichier = f.name,
+            titre = fiche?.optString("titre")?.ifBlank { null } ?: connu?.titre ?: n.titre,
+            description = fiche?.optString("description")?.ifBlank { null } ?: connu?.description ?: "",
+            episode = n.episode, version = n.version, dureeMs = dureeDe(f), octets = f.length(), ajout = System.currentTimeMillis(),
+            vignetteMs = fiche?.optLong("vignette", 1500) ?: connu?.vignetteMs ?: 1500,
+        )
+    }
+
+    private fun dureeDe(f: File): Long = runCatching {
+        val m = MediaMetadataRetriever()
+        try { m.setDataSource(f.path); m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLong() ?: 0 } finally { m.release() }
+    }.getOrDefault(0)
+
+    fun nomDe(u: Uri): String = runCatching {
+        ctx.contentResolver.query(u, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+    }.getOrNull() ?: u.lastPathSegment?.substringAfterLast('/') ?: "video.mp4"
+
+    /** Copie un fichier reçu dans le dossier, sous un nom libre. Une copie interrompue ne laisse rien. */
+    fun copier(u: Uri, nom: String, avance: (Float) -> Unit = {}): File {
+        dossier.mkdirs()
+        val fin = Noms.libre(dossier, nom)
+        val part = File(dossier, ".${UUID.randomUUID()}.part")
+        try {
+            val total = runCatching { ctx.contentResolver.openAssetFileDescriptor(u, "r")?.use { it.length } }.getOrNull() ?: -1
+            val lu = checkNotNull(ctx.contentResolver.openInputStream(u)) { "Fichier illisible" }
+            lu.use { e ->
+                part.outputStream().use { s ->
+                    val b = ByteArray(256 * 1024)
+                    var fait = 0L
+                    while (true) {
+                        val n = e.read(b)
+                        if (n < 0) break
+                        s.write(b, 0, n); fait += n
+                        if (total > 0) avance((fait.toFloat() / total).coerceAtMost(1f))
+                    }
+                }
+            }
+            check(part.length() > 0) { "Fichier vide" }
+            check(part.renameTo(fin)) { "Copie impossible" }
+            return fin
+        } finally { part.delete() }
+    }
+
+    fun fichierVignette(v: Video) = File(vignettes, "${v.id}-${v.octets}.jpg")
+
+    fun vignette(v: Video): Bitmap? {
+        val f = fichierVignette(v)
+        if (f.exists()) BitmapFactory.decodeFile(f.path)?.let { return it }
+        return runCatching {
+            val m = MediaMetadataRetriever()
+            val b = try {
+                m.setDataSource(fichier(v).path)
+                val t = v.vignetteMs.coerceIn(0, maxOf(0, v.dureeMs - 300)) * 1000
+                m.getScaledFrameAtTime(t, MediaMetadataRetriever.OPTION_CLOSEST, 480, 854)
+            } finally { m.release() }
+            b?.also { vignettes.mkdirs(); f.outputStream().use { s -> it.compress(Bitmap.CompressFormat.JPEG, 88, s) } }
+        }.getOrNull()
+    }
+
+    fun effacerVignette(v: Video) { fichierVignette(v).delete() }
+
+    companion object {
+        val VIDEOS = setOf("mp4", "mov", "m4v", "webm", "mkv", "3gp")
+        private fun JSONArray.objets() = (0 until length()).map { getJSONObject(it) }
+    }
+}
