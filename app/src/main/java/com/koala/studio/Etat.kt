@@ -45,6 +45,9 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
     var onglet by mutableStateOf(0)
     /** Vidéo dont la fiche est ouverte. */
     var ouverte by mutableStateOf<String?>(null)
+    /** Idée dont la fiche est ouverte. */
+    var ideeOuverte by mutableStateOf<String?>(null)
+    private var banqueLue = false
     var lecture by mutableStateOf<Video?>(null)
     var occupe by mutableStateOf<String?>(null)
     var avance by mutableStateOf<Float?>(null)
@@ -69,6 +72,7 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
             r.onSuccess { (c, p) -> if (contenu === avant) { contenu = c; presentes = p }; charge = true }
                 .onFailure { toast(ctx, "Impossible de lire le dossier Movies/Koalastudio") }
             if (r.isSuccess && attente.isNotEmpty()) { val l = attente; attente = emptyList(); recevoir(l) }
+            if (r.isSuccess && !banqueLue) { banqueLue = true; Banque.lire()?.let { d -> val f = Banque.fusionner(contenu.idees, d); if (f != contenu.idees) changer { it.copy(idees = f) } } }
         }
     }
 
@@ -199,7 +203,15 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
             .onFailure { toast(ctx, "Partage impossible") }
     }
 
+    fun ideeDe(id: String?) = contenu.idees.find { it.id == id }
+
+    /** Copie le message à coller dans Claude. */
+    fun monter(i: Idee) {
+        ctx.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Sujet", "Monte l'épisode : ${i.titre}"))
+        toast(ctx, "Message copié : colle-le dans Claude")
+    }
+
     fun idee(i: Idee) = changer { c -> c.copy(idees = if (c.idees.any { it.id == i.id }) c.idees.map { if (it.id == i.id) i else it } else c.idees + i) }
     fun nouvelleIdee() = Idee(UUID.randomUUID().toString(), "", "", EtatIdee.A_FAIRE)
-    fun effacer(i: Idee) = changer { c -> c.copy(idees = c.idees.filter { it.id != i.id }) }
+    fun effacer(i: Idee) { ideeOuverte = null; changer { c -> c.copy(idees = c.idees.filter { it.id != i.id }) } }
 }

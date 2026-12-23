@@ -49,7 +49,7 @@ partager('Episode_9_Mire_v2.mp4','video/mp4','video/media'); attendre('Remplacer
 log('touche',touche('Publiée')); time.sleep(2); log('  ',textes()[:6]); log('touche',touche('Envoyer vers TikTok')); time.sleep(4); photo('envoi'); log('  ',textes()[:14]); sh('input keyevent 4'); time.sleep(2)
 partager('Episode_3_Brique_de_lait_v1.mp4','video/mp4','video/media'); attendre('La brique de lait'); log('touche',touche('Retour')); time.sleep(3); photo('grille')
 log('touche',touche('Ajouter une vidéo')); time.sleep(4); photo('choix-fichier'); sh('input keyevent 4'); time.sleep(2)
-log('touche',touche('Idées')); time.sleep(2); log('touche',touche('Ajouter une idée')); time.sleep(2); photo('idee')
+log('touche',touche('Idées')); time.sleep(3); photo('idees'); log('  ',textes()[:20]); log('touche',touche('Le feu qui passe au vert')); time.sleep(2); photo('fiche-idee'); log('  ',textes()[:20]); log('touche',touche('Garder')); time.sleep(1); log('touche',touche('Monter celle-ci')); time.sleep(1); photo('monter'); sh('input keyevent 4'); time.sleep(2); photo('idees-apres'); log('touche',touche('Ajouter une idée')); time.sleep(2); photo('idee')
 log('desinstallation, reinstallation',adb('uninstall',P),adb('install','studio.apk')); dossier()
 sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow'); ouvrir(); time.sleep(3); photo('reinstallee'); log('  ',textes())
 log('plantages :',sh('logcat -d -b crash')[-3000:].strip() or 'aucun')

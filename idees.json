@@ -1,0 +1,203 @@
+{
+ "idees": [
+  {
+   "id": "c01",
+   "titre": "Le feu qui passe au vert",
+   "accroche": "Tu vois ce rectangle découpé dans le bitume ? C'est lui qui fait passer le feu au vert.",
+   "image": "Une voiture s'arrête au feu rouge. On passe sous le bitume : une boucle de fil enterrée sent le métal de la voiture et prévient le feu.",
+   "pourquoi": "Tous les conducteurs ont vu ces traits dans la route sans savoir ce que c'est. On l'envoie à un pote qui râle toujours au rouge.",
+   "verifier": [
+    "Usage de ces boucles aux feux en France",
+    "Ce qu'elles détectent exactement (métal, vélo, moto)",
+    "Autres détecteurs utilisés (caméras, radars)"
+   ]
+  },
+  {
+   "id": "c02",
+   "titre": "Le radar et sa marge",
+   "accroche": "Flashé à 55 au lieu de 50… et pas d'amende.",
+   "image": "L'onde du radar rebondit sur la voiture et revient un peu décalée : c'est ce décalage qui donne la vitesse. Puis la marge est retirée avant l'amende.",
+   "pourquoi": "Tout le monde conduit et craint les flashs. On a envie de l'envoyer à celui qui vient de se faire flasher.",
+   "verifier": [
+    "Marge légale : 5 km/h sous 100, 5 % au-dessus",
+    "Vitesse retenue sur l'avis de contravention",
+    "Types de radars en France"
+   ]
+  },
+  {
+   "id": "c03",
+   "titre": "Ton compteur de vitesse te ment",
+   "accroche": "À 130 au compteur, tu roules sûrement moins vite.",
+   "image": "Le compteur et le GPS côte à côte, qui n'affichent pas la même vitesse. Puis la roue, le capteur et la règle que doit respecter le constructeur.",
+   "pourquoi": "Surprenant et vérifiable soi-même avec le GPS du téléphone. Se combine bien avec l'épisode du radar.",
+   "verifier": [
+    "Règlement européen : jamais moins que la vitesse réelle, écart maximum autorisé",
+    "Effet de l'usure et de la taille des pneus"
+   ]
+  },
+  {
+   "id": "c04",
+   "titre": "Le vol de voiture par relais",
+   "accroche": "Ta voiture peut être ouverte pendant que ta clé dort dans ta cuisine.",
+   "image": "La clé mains libres dans la maison, la voiture dans l'allée. Le signal est relayé de l'une à l'autre, et la porte s'ouvre. Puis la parade : pochette ou mise en veille de la clé.",
+   "pourquoi": "La peur du vol, et une parade simple à appliquer le soir même. On l'envoie à ses proches.",
+   "verifier": [
+    "Conseils officiels (gendarmerie, assureurs)",
+    "Clés qui ont une mise en veille",
+    "Rester sur le principe, sans méthode"
+   ]
+  },
+  {
+   "id": "c05",
+   "titre": "La carte sans contact n'a pas de pile",
+   "accroche": "Ta carte bancaire n'a pas de pile. Pourtant, elle parle au terminal.",
+   "image": "On voit à travers la carte : une antenne en boucle tout autour. Le terminal l'alimente à distance, juste le temps de l'échange.",
+   "pourquoi": "Un objet qu'on utilise tous les jours, et un mystère qu'on ne s'était jamais posé. L'argent est en jeu.",
+   "verifier": [
+    "Plafond par paiement en France",
+    "Pourquoi le code est parfois demandé",
+    "Distance de fonctionnement"
+   ]
+  },
+  {
+   "id": "c06",
+   "titre": "Le compteur d'eau qui trahit les fuites",
+   "accroche": "Tout est fermé… et pourtant ton compteur tourne.",
+   "image": "Le compteur d'eau en gros plan, avec la petite roue étoilée qui tourne alors qu'aucun robinet n'est ouvert. Puis la chasse d'eau qui fuit sans bruit.",
+   "pourquoi": "Utile tout de suite, ça fait économiser de l'argent : on l'enregistre et on le partage.",
+   "verifier": [
+    "Présence de l'indicateur de fuite sur les compteurs courants",
+    "Fuites les plus fréquentes (chasse d'eau)",
+    "Ordre de grandeur des litres perdus"
+   ]
+  },
+  {
+   "id": "c07",
+   "titre": "La batterie qui lâche en hiver",
+   "accroche": "Pourquoi ta voiture refuse de démarrer les matins d'hiver ?",
+   "image": "On entre dans la batterie : la réaction chimique ralentit avec le froid, pendant que l'huile épaissie rend le moteur plus dur à lancer.",
+   "pourquoi": "De saison, et tout le monde l'a vécu ou le redoute.",
+   "verifier": [
+    "Perte de puissance de la batterie par grand froid",
+    "Effet du froid sur l'huile",
+    "Conseils d'entretien"
+   ]
+  },
+  {
+   "id": "c08",
+   "titre": "La carte avalée au distributeur",
+   "accroche": "Troisième code faux… et ta carte disparaît. Où va-t-elle ?",
+   "image": "Suite de l'épisode du distributeur, avec le même décor : la carte avalée part dans un bac caché, et la puce compte les essais.",
+   "pourquoi": "Lié à notre meilleur épisode, et la peur de perdre sa carte parle à tout le monde.",
+   "verifier": [
+    "Où le compteur d'essais est gardé (puce)",
+    "Ce que la banque fait des cartes avalées",
+    "Comment récupérer sa carte"
+   ]
+  },
+  {
+   "id": "c09",
+   "titre": "Le bouton test du tableau électrique",
+   "accroche": "Ce petit bouton « test » de ton tableau électrique peut te sauver la vie.",
+   "image": "Le différentiel compare le courant qui entre et celui qui sort. Si une partie passe ailleurs, par exemple dans quelqu'un, il coupe en une fraction de seconde.",
+   "pourquoi": "Sécurité de la maison, et un bouton que personne n'a jamais touché.",
+   "verifier": [
+    "Seuil de 30 mA",
+    "Temps de coupure",
+    "Fréquence de test conseillée"
+   ]
+  },
+  {
+   "id": "c10",
+   "titre": "Vitre latérale contre pare-brise",
+   "accroche": "Pourquoi la vitre de ta portière éclate en mille morceaux, mais pas ton pare-brise ?",
+   "image": "Deux verres côte à côte : le verre trempé qui se brise en petits cubes, et le verre feuilleté avec son film plastique au milieu.",
+   "pourquoi": "Visuel spectaculaire, et une vraie question de sécurité.",
+   "verifier": [
+    "Verres utilisés selon les vitres",
+    "Raisons de sécurité (sortie, projection)"
+   ]
+  },
+  {
+   "id": "c11",
+   "titre": "Induction : le test de l'aimant",
+   "accroche": "Un simple aimant te dit si ta casserole marchera sur l'induction.",
+   "image": "La plaque crée un champ qui fait chauffer le métal de la casserole, pas le verre. Puis l'aimant posé sous la casserole.",
+   "pourquoi": "Astuce pratique, testable chez soi, utile avant d'acheter des casseroles.",
+   "verifier": [
+    "Pourquoi l'inox ne marche pas toujours",
+    "Ce que chauffe vraiment la plaque"
+   ]
+  },
+  {
+   "id": "c12",
+   "titre": "Le congélateur qui ne se rouvre pas",
+   "accroche": "Tu viens de fermer le congélateur… impossible de le rouvrir.",
+   "image": "L'air tiède entré dans le congélateur refroidit, se contracte, et la porte est aspirée. Quelques secondes plus tard, ça se rééquilibre.",
+   "pourquoi": "Tout le monde l'a vécu, et c'est testable tout de suite.",
+   "verifier": [
+    "Durée du phénomène",
+    "Rôle du joint de porte"
+   ]
+  },
+  {
+   "id": "c13",
+   "titre": "Le tic-tac du clignotant",
+   "accroche": "Le tic-tac de ton clignotant n'est plus produit par une pièce qui bouge.",
+   "image": "Le vieux relais qui claquait, puis la voiture récente où le son sort d'un haut-parleur.",
+   "pourquoi": "Surprenant, nostalgique, et chaque conducteur l'entend tous les jours.",
+   "verifier": [
+    "Voitures concernées",
+    "Origine du son aujourd'hui"
+   ]
+  },
+  {
+   "id": "c14",
+   "titre": "Le détecteur de fumée",
+   "accroche": "Ton détecteur de fumée ne sent pas la fumée : il la voit.",
+   "image": "Dans la chambre noire du détecteur, un faisceau lumineux ne touche pas le capteur. Quand la fumée entre, la lumière rebondit et déclenche l'alarme.",
+   "pourquoi": "Obligatoire dans les logements, et personne ne sait comment il marche.",
+   "verifier": [
+    "Type de détecteur le plus courant",
+    "Obligation en France",
+    "Entretien conseillé"
+   ]
+  },
+  {
+   "id": "i2",
+   "titre": "Le train et le signal rouge",
+   "accroche": "Le train allume lui-même le feu rouge derrière lui.",
+   "image": "Les roues et l'essieu du train relient les deux rails : le courant qui passait par le circuit de voie est court-circuité et le signal passe au rouge.",
+   "pourquoi": "Un mécanisme simple et ingénieux, invisible pour les voyageurs.",
+   "verifier": [
+    "Fonctionnement du circuit de voie",
+    "Usage en France"
+   ]
+  },
+  {
+   "id": "i1",
+   "titre": "Les étiquettes de prix",
+   "etat": "FAITE"
+  },
+  {
+   "id": "f3",
+   "titre": "La brique de lait",
+   "etat": "FAITE"
+  },
+  {
+   "id": "f5",
+   "titre": "Le distributeur de billets",
+   "etat": "FAITE"
+  },
+  {
+   "id": "f6",
+   "titre": "Le centre de tri",
+   "etat": "FAITE"
+  },
+  {
+   "id": "f7",
+   "titre": "La lentille flottante",
+   "etat": "FAITE"
+  }
+ ]
+}

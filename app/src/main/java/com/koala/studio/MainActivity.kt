@@ -83,6 +83,7 @@ fun Appli(etat: Etat) {
     }
     var edition by remember { mutableStateOf<Idee?>(null) }
     val ouverte = etat.video(etat.ouverte)
+    val idee = etat.ideeDe(etat.ideeOuverte)
     val lecture = etat.lecture
     val ajouter = { choisirVideos.launch(arrayOf("video/*")) }
 
@@ -90,6 +91,10 @@ fun Appli(etat: Etat) {
         when {
             !etat.acces -> Autoriser { Acces.demander(ctx) }
             lecture != null -> Lecteur(etat, lecture)
+            idee != null -> {
+                BackHandler { etat.ideeOuverte = null }
+                Box(Modifier.fillMaxSize().safeDrawingPadding()) { FicheIdee(etat, idee) { edition = it } }
+            }
             ouverte != null -> {
                 BackHandler { etat.ouverte = null }
                 Box(Modifier.fillMaxSize().safeDrawingPadding()) { EcranFiche(etat, ouverte) { choisirZip.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) } }
@@ -117,6 +122,7 @@ fun Appli(etat: Etat) {
         }
     }
 
+    if (idee != null) EditionIdee(etat, edition) { edition = it }
     etat.occupe?.let { Occupe(it, etat.avance) }
     etat.doublon?.let { (a, n) ->
         val garder = { etat.doublon = null; etat.onglet = 0; etat.ouverte = n.id }

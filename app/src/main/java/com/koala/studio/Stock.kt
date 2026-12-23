@@ -28,8 +28,12 @@ data class Video(
     val vignetteMs: Long = 1500,
 )
 
-enum class EtatIdee { A_FAIRE, FAITE, ECARTEE }
-data class Idee(val id: String, val titre: String, val note: String, val etat: EtatIdee)
+enum class EtatIdee { PROPOSEE, A_FAIRE, FAITE, ECARTEE }
+data class Idee(
+    val id: String, val titre: String, val note: String, val etat: EtatIdee,
+    /** Rempli par Claude (banque de sujets) : la phrase d'ouverture, ce qu'on voit, pourquoi ça accroche, ce qu'il reste à vérifier. */
+    val accroche: String = "", val image: String = "", val pourquoi: String = "", val verifier: List<String> = emptyList(),
+)
 data class Contenu(val videos: List<Video> = emptyList(), val idees: List<Idee> = Depart.idees)
 
 /** Tout est dans [dossier] (Movies/Koalastudio) : les vidéos, les .zip de sources et le carnet « koalastudio.json ». */
@@ -63,7 +67,7 @@ class Stock(private val ctx: Context, val dossier: File) {
                     if (it.has("sources")) it.getString("sources") else null, it.optLong("vignetteMs", 1500),
                 )
             },
-            o.getJSONArray("idees").objets().map { Idee(it.getString("id"), it.getString("titre"), it.optString("note"), EtatIdee.valueOf(it.getString("etat"))) },
+            o.getJSONArray("idees").objets().mapNotNull { ideeDe(it) },
         )
     }.getOrNull()
 
@@ -77,7 +81,7 @@ class Stock(private val ctx: Context, val dossier: File) {
                     .put("version", v.version).put("dureeMs", v.dureeMs).put("octets", v.octets).put("ajout", v.ajout).put("vignetteMs", v.vignetteMs)
                     .apply { v.episode?.let { put("episode", it) }; v.publiee?.let { put("publiee", it) }; v.sources?.let { put("sources", it) } }
             }))
-            .put("idees", JSONArray(c.idees.map { JSONObject().put("id", it.id).put("titre", it.titre).put("note", it.note).put("etat", it.etat.name) }))
+            .put("idees", JSONArray(c.idees.map { jsonDe(it) }))
         dossier.mkdirs()
         val neuf = File(dossier, "koalastudio.json.tmp")
         neuf.writeText(o.toString(1))
@@ -155,6 +159,23 @@ class Stock(private val ctx: Context, val dossier: File) {
 
     companion object {
         val VIDEOS = setOf("mp4", "mov", "m4v", "webm", "mkv", "3gp")
-        private fun JSONArray.objets() = (0 until length()).map { getJSONObject(it) }
+        fun JSONArray.objets() = (0 until length()).map { getJSONObject(it) }
+
+        fun ideeDe(o: JSONObject, etatParDefaut: EtatIdee = EtatIdee.A_FAIRE): Idee? = runCatching {
+            Idee(
+                o.getString("id"), o.optString("titre"), o.optString("note"),
+                o.optString("etat").let { e -> EtatIdee.entries.find { it.name == e } } ?: etatParDefaut,
+                o.optString("accroche"), o.optString("image"), o.optString("pourquoi"),
+                o.optJSONArray("verifier")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
+            )
+        }.getOrNull()?.takeIf { it.titre.isNotBlank() || it.etat == EtatIdee.FAITE }
+
+        fun jsonDe(i: Idee): JSONObject = JSONObject().put("id", i.id).put("titre", i.titre).put("note", i.note).put("etat", i.etat.name)
+            .apply {
+                if (i.accroche.isNotBlank()) put("accroche", i.accroche)
+                if (i.image.isNotBlank()) put("image", i.image)
+                if (i.pourquoi.isNotBlank()) put("pourquoi", i.pourquoi)
+                if (i.verifier.isNotEmpty()) put("verifier", JSONArray(i.verifier))
+            }
     }
 }
