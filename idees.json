@@ -198,6 +198,114 @@
    "id": "f7",
    "titre": "La lentille flottante",
    "etat": "FAITE"
+  },
+  {
+   "id": "c15",
+   "titre": "Les œufs hors du frigo",
+   "accroche": "Au supermarché, les œufs ne sont pas au frais. Et ce n'est pas un oubli.",
+   "image": "Rayon œufs à température ambiante. Zoom sur la coquille : une pellicule invisible bouche les pores. Comparaison avec un œuf lavé, dont les pores restent ouverts, qui doit aller au froid.",
+   "pourquoi": "Tout le monde l'a remarqué, personne ne sait pourquoi. Fin surprenante : en Europe, il est interdit de laver les œufs vendus en magasin.",
+   "verifier": [
+    "Interdiction du lavage des œufs de catégorie A (règlement UE)",
+    "Pourquoi éviter le va-et-vient frigo / cuisine (condensation)",
+    "Ne rien affirmer de faux sur le risque salmonelle"
+   ]
+  },
+  {
+   "id": "c16",
+   "titre": "La bosse cachée dans ton pneu",
+   "accroche": "Il y a une petite bosse cachée dans ton pneu. Le jour où elle affleure : 135 € d'amende.",
+   "image": "Pneu en gros plan, on suit le marquage TWI sur le flanc jusqu'au témoin d'usure au fond d'une rainure. La gomme s'use en accéléré jusqu'à atteindre la bosse.",
+   "pourquoi": "Enjeu d'argent et de sécurité, vérifiable par chacun sur sa propre voiture en 10 secondes. Vidéo qu'on garde et qu'on partage.",
+   "verifier": [
+    "Limite légale de 1,6 mm et amende de 135 €",
+    "Repère TWI sur le flanc",
+    "Témoin à 4 mm sur les pneus hiver"
+   ]
+  },
+  {
+   "id": "c17",
+   "titre": "Le bouton du radiateur sans pile",
+   "accroche": "Ce bouton sur ton radiateur n'a ni pile ni fil. Et pourtant, il sent la température.",
+   "image": "Tête thermostatique en coupe : une capsule de cire ou de liquide gonfle avec la chaleur et pousse une tige qui ferme l'eau chaude. Fin : un rideau tiré devant, et la pièce reste froide.",
+   "pourquoi": "Objet présent dans presque toutes les maisons. La fin (le rideau qui trompe le capteur) est utile et concrète, en pleine saison de chauffage.",
+   "verifier": [
+    "Capsule cire, liquide ou gaz : principe mécanique",
+    "Effet d'un rideau ou d'un meuble devant la tête",
+    "Correspondance chiffres 1 à 5 / températures"
+   ]
+  },
+  {
+   "id": "c18",
+   "titre": "Le hublot qui refuse de s'ouvrir",
+   "accroche": "Le programme est fini, mais la porte de ta machine refuse de s'ouvrir. Elle attend quelque chose.",
+   "image": "Hublot verrouillé. Dans le verrou, une petite pièce chauffe pour garder la porte fermée et met quelques minutes à refroidir. La machine vérifie aussi que la cuve est vide.",
+   "pourquoi": "Tout le monde a déjà tiré sur ce hublot en s'énervant. Explique les 2 à 3 minutes d'attente.",
+   "verifier": [
+    "Type de verrou (pièce qui chauffe ou électroaimant) selon les modèles",
+    "Délai de déverrouillage annoncé par les fabricants",
+    "Contrôle du niveau d'eau avant ouverture"
+   ]
+  },
+  {
+   "id": "c19",
+   "titre": "Le chariot qui se bloque au parking",
+   "accroche": "Ton chariot s'arrête net au bord du parking. Quelqu'un l'a freiné… sous le bitume.",
+   "image": "Chariot qui roule vers la sortie. Coupe du sol : un câble enterré émet un signal, la roue le capte et un frein se déploie à l'intérieur.",
+   "pourquoi": "Situation vue ou vécue au supermarché. Visuel simple et immédiat.",
+   "verifier": [
+    "Systèmes utilisés en France (câble enterré, roue-frein)",
+    "Comment la roue se débloque ensuite",
+    "Ne citer aucune marque"
+   ]
+  },
+  {
+   "id": "c20",
+   "titre": "La bouilloire qui attend la vapeur",
+   "accroche": "Ta bouilloire ne mesure pas l'eau. Elle attend la vapeur.",
+   "image": "Bouilloire en coupe : la vapeur monte par un petit conduit jusqu'à une lamelle de deux métaux qui se tord d'un coup et fait sauter l'interrupteur. Les gouttes sur le socle viennent de là.",
+   "pourquoi": "Geste quotidien et « clic » familier, avec une réponse simple et surprenante. Fin : les gouttes sous la bouilloire ne sont pas une fuite.",
+   "verifier": [
+    "Bilame actionné par la vapeur (modèles mécaniques)",
+    "Condensation normale sur le socle",
+    "Différence avec les bouilloires à température réglable"
+   ]
+  },
+  {
+   "id": "c21",
+   "titre": "Le QR code déchiré qui marche encore",
+   "accroche": "Arrache un morceau de ce QR code. Il marche toujours.",
+   "image": "Un QR code se fait déchirer, tacher, recouvrir d'un logo, et le téléphone le lit quand même. On montre les données doublées par un calcul de secours, et les trois carrés de repère.",
+   "pourquoi": "Effet « c'est impossible » dès la première seconde, objet présent partout. Fin : jusqu'à 30 % du code peut manquer.",
+   "verifier": [
+    "Niveaux de correction L, M, Q et H (7 à 30 %)",
+    "Rôle des trois carrés dans les coins",
+    "Pourquoi certaines zones abîmées le rendent illisible"
+   ]
+  },
+  {
+   "id": "c22",
+   "titre": "Ta baguette n'est pas sèche",
+   "accroche": "Ta baguette d'hier n'est pas sèche. La preuve : passe-la sous l'eau et au four.",
+   "image": "Mie au microscope : l'amidon se range en cristaux durs en refroidissant. Au four, les cristaux fondent et la baguette redevient moelleuse. Fin : au frigo, elle rassit plus vite.",
+   "pourquoi": "Sujet très français, astuce immédiatement testable. Le contre-pied (ce n'est pas l'eau, c'est l'amidon) est marquant.",
+   "verifier": [
+    "Rétrogradation de l'amidon (source sérieuse type INRAE)",
+    "Accélération au frigo : chiffre à confirmer avant de le dire",
+    "Température à laquelle les cristaux fondent"
+   ]
+  },
+  {
+   "id": "c23",
+   "titre": "L'ampoule qui brille éteinte",
+   "accroche": "Tu éteins la lumière… et l'ampoule continue de briller un peu.",
+   "image": "Pièce dans le noir, LED faiblement allumée. On suit les fils : un minuscule courant passe encore, trop faible pour une ancienne ampoule mais suffisant pour une LED.",
+   "pourquoi": "Phénomène que beaucoup ont vu le soir. Ne montrer aucune manipulation électrique ; conclure sur « appelle un électricien ».",
+   "verifier": [
+    "Causes : interrupteur qui coupe le mauvais fil, courant induit, interrupteur lumineux",
+    "Pourquoi une LED réagit et pas une ampoule classique",
+    "Formulation prudente, sans conseil de bricolage"
+   ]
   }
  ]
 }
