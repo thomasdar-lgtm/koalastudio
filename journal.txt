@@ -1,0 +1,47 @@
+Android 15 installation Performing Streamed Install
+Success
+touche Autoriser l'accès
+   ['Koalastudio', '1.0.3', 'Allow access to manage all files', 'Allow this app to read, modify and delete all files on this device or any connected storage volumes. If granted, app may access files without your explicit knowledge.', 'Navigate up', 'All files access']
+partage Episode_9_Mire_v1.mp4 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:07 · 6 Mo · v1', 'Ajoutée le 23 décembre', 'À publier', 'Publiée', 'Description', 'Une description avec accents éàü #essai', 'Copier la description', 'Fichiers sources', 'Touche pour ajouter le fichier .zip', 'Envoyer vers TikTok']
+  dossier : total 5844
+-rw-rw---- 1 u0_a204 media_rw 5946672 2026-12-23 18:21 Episode_9_Mire_v1.mp4
+-rw-rw---- 1 u0_a204 media_rw    9866 2026-12-23 18:21 koalastudio.ancien.json
+-rw-rw---- 1 u0_a204 media_rw   10184 2026-12-23 18:21 koalastudio.json
+touche Lire la vidéo
+partage Sources_test.zip Warning: Activity not started, intent has been delivered to currently running top-most instance.
+touche La mire de test
+touche Ajouter
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:07 · 6 Mo · v1', 'Ajoutée le 23 décembre', 'À publier', 'Publiée', 'Description', 'Une description avec accents éàü #essai', 'Copier la description', 'Fichiers sources', 'À renvoyer à Claude pour corriger la vidéo', '1 Ko', 'Envoyer vers TikTok']
+partage Episode_9_Mire_v2.mp4 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+touche Remplacer
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:08 · 6 Mo · v2', 'Ajoutée le 23 décembre', 'À publier', 'Publiée', 'Description', 'Une description avec accents éàü #essai', 'Copier la description', 'Fichiers sources', 'À renvoyer à Claude pour corriger la vidéo', '1 Ko', 'Envoyer vers TikTok']
+  dossier : total 6684
+-rw-rw---- 1 u0_a204 media_rw 6795436 2026-12-23 18:22 Episode_9_Mire_v2.mp4
+-rw-rw---- 1 u0_a204 media_rw     164 2026-12-23 18:22 Sources_test.zip
+-rw-rw---- 1 u0_a204 media_rw   10482 2026-12-23 18:22 koalastudio.ancien.json
+-rw-rw---- 1 u0_a204 media_rw   10218 2026-12-23 18:22 koalastudio.json
+touche Publiée
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:08 · 6 Mo · v2', 'Publiée le 23 décembre']
+touche Envoyer vers TikTok
+   ['Sharing 1 file', 'Episode_9_Mire_v2.mp4', 'No recommended people to share with', 'Quick Share', 'Koalastudio', 'Drive', 'Maps', 'Add to Maps', 'Messages']
+partage Episode_3_Brique_de_lait_v1.mp4 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+touche Retour
+touche Ajouter une vidéo
+touche Idées
+   ['Koalastudio', 'Ajouter une idée', 'Proposées par Claude', '14', 'Le feu qui passe au vert', "« Tu vois ce rectangle découpé dans le bitume ? C'est lui qui fait passer le feu au vert. »", 'Garder', 'Écarter', 'Le radar et sa marge', "« Flashé à 55 au lieu de 50… et pas d'amende. »", 'Garder', 'Écarter', 'Ton compteur de vitesse te ment', '« À 130 au compteur, tu roules sûrement moins vite. »', 'Garder', 'Écarter', 'Le vol de voiture par relais', '« Ta voiture peut être ouverte pendant que ta clé dort dans ta cuisine. »', 'Garder', 'Écarter']
+touche Le feu qui passe au vert
+   ['Retour aux idées', 'Proposée par Claude', "Plus d'options", 'Le feu qui passe au vert', "« Tu vois ce rectangle découpé dans le bitume ? C'est lui qui fait passer le feu au vert. »", "À L'IMAGE", "Une voiture s'arrête au feu rouge. On passe sous le bitume : une boucle de fil enterrée sent le métal de la voiture et prévient le feu.", 'POURQUOI ÇA ACCROCHE', "Tous les conducteurs ont vu ces traits dans la route sans savoir ce que c'est. On l'envoie à un pote qui râle toujours au rouge.", 'À VÉRIFIER', 'Usage de ces boucles aux feux en France', "Ce qu'elles détectent exactement (métal, vélo, moto)", 'Autres détecteurs utilisés (caméras, radars)', 'Monter celle-ci', 'Garder', 'Écarter', '« Monter celle-ci » copie le message à coller dans Claude']
+touche Garder
+touche Monter celle-ci
+touche Ajouter une idée
+desinstallation, reinstallation Success Performing Streamed Install
+Success
+  dossier : total 6868
+-rw-rw---- 1 u0_a204 media_rw  183536 2026-12-23 18:23 Episode_3_Brique_de_lait_v1.mp4
+-rw-rw---- 1 u0_a204 media_rw 6795436 2026-12-23 18:22 Episode_9_Mire_v2.mp4
+-rw-rw---- 1 u0_a204 media_rw     164 2026-12-23 18:22 Sources_test.zip
+-rw-rw---- 1 u0_a204 media_rw   10868 2026-12-23 18:23 koalastudio.ancien.json
+-rw-rw---- 1 u0_a204 media_rw   10867 2026-12-23 18:24 koalastudio.json
+   ['Koalastudio', 'Ajouter une vidéo', 'À publier', '1', '1:12', 'La brique de lait', 'Ajouter&#10;une vidéo', 'Publiées', '1', '0:08', 'La mire de test', 'Le 23 décembre', 'Vidéos', 'Idées']
+plantages : aucun
