@@ -1,0 +1,12 @@
+<testsuite name="com.koala.studio.EssaisTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-25T08:34:36.403Z" hostname="runnervmee2he" time="28.104">
+<testcase name="remplacerEtSupprimer"
+<testcase name="carnet"
+<testcase name="ecranAcces"
+<testcase name="ecranFiche"
+<testcase name="ecranIdees"
+<testcase name="ecranPublie"
+<testcase name="ecranVide"
+<testcase name="ecranVideos"
+<testcase name="noms"
+<testcase name="copie"
+<testcase name="fiche"
