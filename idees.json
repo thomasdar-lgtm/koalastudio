@@ -307,6 +307,102 @@
     "Pourquoi une LED réagit et pas une ampoule classique",
     "Formulation prudente, sans conseil de bricolage"
    ]
+  },
+  {
+   "id": "c24",
+   "titre": "Le téléphone mouillé dans le riz",
+   "accroche": "Ton téléphone est tombé dans l'eau ? Surtout, ne le mets pas dans le riz.",
+   "image": "Téléphone qui plonge dans un bol de riz. Zoom dans le port de charge : des miettes d'amidon s'y glissent et bouchent les trous. Puis la bonne méthode : débrancher, tapoter port vers le bas, laisser sécher à l'air.",
+   "pourquoi": "Réflexe que tout le monde a, contredit officiellement par un fabricant de téléphones. Format « tu fais ça faux », utile immédiatement.",
+   "verifier": [
+    "Recommandation officielle d'un fabricant (ne pas citer la marque à l'image)",
+    "Méthode conseillée à la place",
+    "Risque de corrosion si on charge le port mouillé"
+   ]
+  },
+  {
+   "id": "c25",
+   "titre": "Côté brillant ou côté mat ?",
+   "accroche": "Côté brillant ou côté mat du papier alu ? Tu te poses la question pour rien.",
+   "image": "Laminoir géant : deux feuilles d'aluminium passent ensemble entre des rouleaux. Les faces contre les rouleaux sortent brillantes, les faces collées l'une à l'autre restent mates.",
+   "pourquoi": "Tout le monde a déjà hésité devant le rouleau. Visuel de fabrication satisfaisant, réponse simple qui contredit une idée reçue.",
+   "verifier": [
+    "Explication des fabricants (deux feuilles laminées ensemble)",
+    "Exception de l'alu antiadhésif",
+    "Ne pas affirmer de différence de cuisson"
+   ]
+  },
+  {
+   "id": "c26",
+   "titre": "La soupe qui refroidit toute la nuit",
+   "accroche": "Tu laisses la soupe refroidir toute la nuit avant de la mettre au frigo ? C'est là que les bactéries s'invitent.",
+   "image": "Marmite sur la cuisinière, horloge qui tourne, des bactéries qui se multiplient à vue d'œil dans la zone tiède. Puis la bonne méthode : petites boîtes, au frigo en moins de 2 heures.",
+   "pourquoi": "Geste quotidien, enjeu de santé concret, consigne simple à retenir (2 heures).",
+   "verifier": [
+    "Recommandation officielle des 2 heures",
+    "Conseil de répartir en petites portions",
+    "Rester factuel, pas alarmiste"
+   ]
+  },
+  {
+   "id": "c27",
+   "titre": "La flèche de la jauge d'essence",
+   "accroche": "Tu ne sais jamais de quel côté se garer à la pompe ? Ta voiture te le dit depuis le début.",
+   "image": "Gros plan sur un tableau de bord : le pictogramme de pompe, la petite flèche à côté, puis vue de dessus de la voiture qui se gare du bon côté.",
+   "pourquoi": "Astuce immédiatement vérifiable dans sa propre voiture. Attention : sujet déjà très vu, il faut un angle neuf.",
+   "verifier": [
+    "Variantes selon les constructeurs (flèche ou côté du pistolet)",
+    "Exceptions possibles",
+    "Cas des voitures électriques"
+   ]
+  },
+  {
+   "id": "c28",
+   "titre": "Le petit trou dans le hublot",
+   "accroche": "Il y a un trou dans le hublot de ton avion. Et il est là pour te protéger.",
+   "image": "Hublot en coupe : trois vitres. Le trou dans la vitre du milieu laisse passer l'air, si bien que c'est la vitre extérieure qui encaisse la pression, et celle du milieu reste en réserve. Il évite aussi la buée.",
+   "pourquoi": "Détail que tout passager a déjà vu, avec une réponse rassurante et surprenante. Visuel très net.",
+   "verifier": [
+    "Rôle du trou de purge (pression sur la vitre extérieure, vitre du milieu en secours)",
+    "Rôle contre la buée",
+    "Écart de pression en vol"
+   ]
+  },
+  {
+   "id": "c29",
+   "titre": "Pourquoi les hublots sont ronds",
+   "accroche": "Les fenêtres de ta maison sont carrées. Celles des avions, jamais. Et ce n'est pas pour faire joli.",
+   "image": "Un hublot carré sous pression : les contraintes se concentrent dans les coins (couleurs chaudes), une fissure apparaît. Même test avec un hublot arrondi : la contrainte se répartit.",
+   "pourquoi": "Question que tout le monde s'est posée, avec une raison de sécurité forte. Garder l'historique en une phrase, sans détail macabre.",
+   "verifier": [
+    "Concentration des contraintes dans les angles",
+    "Leçon tirée des premiers avions de ligne à réaction",
+    "Formulation sobre sur les accidents"
+   ]
+  },
+  {
+   "id": "c30",
+   "titre": "L'avion qui ne vole pas tout droit",
+   "accroche": "Sur la carte, ton avion fait un grand détour. En vrai, il prend le chemin le plus court.",
+   "image": "Trajet Paris–New York tracé en courbe sur une carte plate. On enroule la carte en globe : la courbe devient une ligne droite sur la sphère.",
+   "pourquoi": "Mystère vu par tous ceux qui suivent un vol sur l'écran. Le retournement carte plate / globe est très visuel.",
+   "verifier": [
+    "Route orthodromique (plus court chemin sur la sphère)",
+    "Déformation des cartes plates",
+    "Autres raisons des détours (vents, couloirs aériens)"
+   ]
+  },
+  {
+   "id": "c31",
+   "titre": "Pourquoi les pneus sont noirs",
+   "accroche": "Le caoutchouc est naturellement clair. Alors pourquoi tous les pneus sont noirs ?",
+   "image": "Une gomme claire se déchire et s'use vite. On y mélange une poudre noire de carbone : la gomme devient bien plus solide et résiste au soleil.",
+   "pourquoi": "Objet vu tous les jours, réponse inattendue. Fin surprenante : les tout premiers pneus étaient clairs.",
+   "verifier": [
+    "Rôle du noir de carbone (résistance, usure, UV)",
+    "Couleur des premiers pneus",
+    "Ne citer aucune marque"
+   ]
   }
  ]
 }
