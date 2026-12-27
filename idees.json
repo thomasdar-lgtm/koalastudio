@@ -403,6 +403,98 @@
     "Couleur des premiers pneus",
     "Ne citer aucune marque"
    ]
+  },
+  {
+   "id": "b01",
+   "titre": "Enroulée ou déroulée ?",
+   "accroche": "Même rallonge, même radiateur. L'une reste enroulée, l'autre est déroulée. Laquelle est dangereuse ?",
+   "image": "Deux enrouleurs identiques côte à côte, branchés au même radiateur. Vue thermique : la bobine enroulée vire au rouge au cœur, la déroulée reste tiède. Gros plan sur l'étiquette avec ses deux chiffres.",
+   "pourquoi": "Pronostic dès la première image, danger réel, vérifiable chez soi en lisant l'étiquette. Format « A ou B » + astuce à garder.",
+   "verifier": [
+    "Puissances enroulé / déroulé sur les fiches produits (souvent 1 000 W / 3 000 à 3 500 W)",
+    "Sécurité thermique présente sur certains modèles",
+    "Ne citer aucune marque"
+   ]
+  },
+  {
+   "id": "b02",
+   "titre": "Une multiprise ou deux en cascade ?",
+   "accroche": "Deux multiprises branchées l'une sur l'autre : tu as plus de prises… mais pas plus de puissance.",
+   "image": "Prise murale, une multiprise, puis une deuxième branchée dessus avec bouilloire et grille-pain. Le courant de tout le monde passe par le cordon de la première, qui chauffe.",
+   "pourquoi": "Geste que presque tout le monde a fait. Danger concret, chiffres simples (16 A × 230 V = 3 680 W).",
+   "verifier": [
+    "Limite de 16 A / 3 680 W de la prise murale",
+    "Recommandation des fabricants contre la cascade",
+    "Ne citer aucune marque"
+   ]
+  },
+  {
+   "id": "b03",
+   "titre": "Chauffe-eau : 50 °C ou 55 °C ?",
+   "accroche": "Tu baisses ton chauffe-eau pour économiser ? En dessous d'un certain chiffre, tu invites des bactéries.",
+   "image": "Deux ballons côte à côte réglés à 50 °C et 55 °C. Dans le premier, des bactéries se multiplient. Puis la facture de chacun.",
+   "pourquoi": "Économie d'argent et santé dans la même vidéo, réglage que chacun peut vérifier.",
+   "verifier": [
+    "Recommandation 55 à 60 °C",
+    "Zone de prolifération des légionelles",
+    "Économie annuelle annoncée par l'agence (31 €/an en moyenne)"
+   ]
+  },
+  {
+   "id": "b04",
+   "titre": "Le bouton T du tableau électrique",
+   "accroche": "Sur ton tableau électrique, il y a un bouton T. Presque personne n'appuie dessus. Et c'est lui qui te protège.",
+   "image": "Tableau électrique en coupe : le différentiel compare le courant qui entre et celui qui sort. Appui sur T : il simule une fuite, la manette tombe. Puis un différentiel grippé qui ne réagit pas.",
+   "pourquoi": "Tout le monde a ce bouton chez soi, geste de 5 secondes, gros enjeu de sécurité.",
+   "verifier": [
+    "Fréquence conseillée par les fabricants (une fois par mois)",
+    "Ce que le bouton ne vérifie pas (la prise de terre)",
+    "Éteindre les appareils sensibles avant"
+   ]
+  },
+  {
+   "id": "b05",
+   "titre": "Avec ou sans couvercle ?",
+   "accroche": "Même casserole, même plaque. L'une a un couvercle. La différence sur ta facture va te surprendre.",
+   "image": "Deux casseroles côte à côte, chronomètre et compteur d'énergie au-dessus de chacune. La vapeur s'échappe d'un côté, revient dans l'eau de l'autre.",
+   "pourquoi": "Geste quotidien, résultat mesurable, comparaison directe.",
+   "verifier": [
+    "Chiffre à retenir : l'agence parle de jusqu'à 25 % d'économie, d'autres sources disent 4 fois moins : choisir le chiffre officiel",
+    "Mécanisme : évaporation qui emporte la chaleur"
+   ]
+  },
+  {
+   "id": "b06",
+   "titre": "Radiateur dégagé ou derrière le canapé ?",
+   "accroche": "Ton canapé est collé contre le radiateur ? Tu chauffes ton canapé, pas ta pièce.",
+   "image": "Deux pièces identiques : flux d'air chaud visibles. Côté canapé, la boucle d'air est bloquée et la chaleur stagne. Même chose avec un rideau long qui envoie la chaleur contre la vitre.",
+   "pourquoi": "Situation très courante en hiver, solution gratuite et immédiate.",
+   "verifier": [
+    "Conseil officiel : ne rien placer devant les radiateurs",
+    "Aucun chiffre officiel de perte : ne pas en inventer"
+   ]
+  },
+  {
+   "id": "b07",
+   "titre": "Lessive à 30 °C ou à 90 °C ?",
+   "accroche": "Deux machines, même linge. L'une consomme trois fois plus que l'autre.",
+   "image": "Deux lave-linge côte à côte avec un compteur. La résistance chauffe l'eau longtemps d'un côté, à peine de l'autre.",
+   "pourquoi": "Geste hebdomadaire de tout le monde, économie chiffrée.",
+   "verifier": [
+    "Rapport « 3 fois moins d'énergie à 30 °C qu'à 90 °C » d'un guide officiel",
+    "Quand une température haute reste utile (linge très sale, hygiène)"
+   ]
+  },
+  {
+   "id": "b08",
+   "titre": "Congélateur : propre ou plein de givre ?",
+   "accroche": "4 millimètres de givre dans ton congélateur. Ça a l'air de rien. Ça peut doubler sa consommation.",
+   "image": "Deux congélateurs identiques, l'un couvert d'une couche de givre. Le froid a du mal à traverser la glace : le moteur tourne deux fois plus.",
+   "pourquoi": "Objet de chaque cuisine, chiffre choc, geste simple (dégivrer).",
+   "verifier": [
+    "« Consommation qui peut doubler à 4 mm de givre » : retrouver la source officielle",
+    "Fréquence de dégivrage conseillée"
+   ]
   }
  ]
 }
