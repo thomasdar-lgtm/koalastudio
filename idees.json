@@ -94,7 +94,8 @@
     "Où le compteur d'essais est gardé (puce)",
     "Ce que la banque fait des cartes avalées",
     "Comment récupérer sa carte"
-   ]
+   ],
+   "etat": "FAITE"
   },
   {
    "id": "c09",
