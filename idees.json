@@ -497,6 +497,17 @@
     "« Consommation qui peut doubler à 4 mm de givre » : retrouver la source officielle",
     "Fréquence de dégivrage conseillée"
    ]
+  },
+  {
+   "id": "c32",
+   "titre": "Le train qui ne pouvait plus s'arrêter",
+   "accroche": "Ce train n'a plus aucun frein. Et il y a sept passagers à bord.",
+   "image": "Un train tous feux éteints surgit de la nuit, des étincelles sous les roues.",
+   "pourquoi": "Histoire vraie tirée d'un rapport d'enquête officiel (BEA-TT, 2015), avec un vrai suspense.",
+   "verifier": [
+    "Fait : rapport BEA-TT sur la dérive du TER 848973, 20 octobre 2015"
+   ],
+   "etat": "FAITE"
   }
  ]
 }
