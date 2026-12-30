@@ -508,6 +508,17 @@
     "Fait : rapport BEA-TT sur la dérive du TER 848973, 20 octobre 2015"
    ],
    "etat": "FAITE"
+  },
+  {
+   "id": "c33",
+   "titre": "Déplacer un fleuve avec des pelles",
+   "accroche": "Tu dois déplacer un fleuve. Et tu n'as que des pelles.",
+   "image": "En pleine tempête, un fleuve en crue perce une dune et se jette dans la mer.",
+   "pourquoi": "Histoire vraie et locale (l'Adour, 1578), racontée essai par essai : à chaque échec, sa cause.",
+   "verifier": [
+    "Fait : ville de Bayonne, Chroniques gasconnes"
+   ],
+   "etat": "FAITE"
   }
  ]
 }
