@@ -151,9 +151,9 @@ private fun Autoriser(demander: () -> Unit) {
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(28.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(92.dp).carte(28.dp), contentAlignment = Alignment.Center) { Ic(R.drawable.ic_dossier, Yellow, 46.dp) }
         Spacer(Modifier.height(22.dp))
-        Text("Un dossier pour tes vidéos", fontSize = 23.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
+        Text("Tes vidéos à l'abri", fontSize = 23.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
         Spacer(Modifier.height(10.dp))
-        Text("Koalastudio les range dans Movies/⁠Koalastudio. Active « Autoriser l'accès à tous les fichiers », puis reviens ici.", color = Doux, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+        Text("Koalastudio va ranger tes vidéos dans son propre stockage. Active « Autoriser l'accès à tous les fichiers », puis reviens ici.", color = Doux, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(24.dp))
         Bouton("Autoriser l'accès", Modifier.fillMaxWidth(), onClick = demander)
     }

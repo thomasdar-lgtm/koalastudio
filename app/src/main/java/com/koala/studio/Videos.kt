@@ -181,7 +181,7 @@ fun EcranFiche(etat: Etat, v: Video, choisirZip: () -> Unit) {
                     Text("Fichiers sources", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Text(if (v.sources == null) "Touche pour ajouter le fichier .zip" else "À renvoyer à Claude pour corriger la vidéo", color = Gris, fontSize = 14.sp)
                 }
-                val poidsZip = remember(v.sources) { v.sources?.let { java.io.File(etat.stock.dossier, it).length() } ?: 0 }
+                val poidsZip = remember(v.sources) { v.sources?.let { etat.stock.trouver(it).length() } ?: 0 }
                 if (poidsZip > 0) Text(poids(poidsZip), color = Doux, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 else if (v.sources == null) Ic(R.drawable.ic_plus, Yellow, 22.dp)
             }

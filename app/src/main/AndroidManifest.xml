@@ -3,7 +3,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <!-- Les vidéos vivent dans Movies/Koalastudio, hors de l'appli, pour survivre à une désinstallation -->
+    <!-- Sert seulement à reprendre les vidéos de l'ancien dossier public Movies/Koalastudio (versions 1.0.x) -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
 
     <queries>
@@ -13,6 +13,7 @@
 
     <application
         android:allowBackup="false"
+        android:hasFragileUserData="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="Koalastudio"

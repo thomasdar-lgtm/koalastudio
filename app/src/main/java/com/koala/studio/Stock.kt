@@ -36,17 +36,82 @@ data class Idee(
 )
 data class Contenu(val videos: List<Video> = emptyList(), val idees: List<Idee> = Depart.idees)
 
-/** Tout est dans [dossier] (Movies/Koalastudio) : les vidéos, les .zip de sources et le carnet « koalastudio.json ». */
-class Stock(private val ctx: Context, val dossier: File) {
+/**
+ * Tout est dans [dossier], le stockage privé de l'appli : les vidéos, les .zip de sources et le carnet « koalastudio.json ».
+ * Aucun nettoyage du téléphone ne peut y toucher. [ancien] est le dossier public Movies/Koalastudio des versions 1.0.x, vidé au premier lancement.
+ */
+class Stock(private val ctx: Context, val dossier: File, val ancien: File? = null) {
     private val carnet = File(dossier, "koalastudio.json")
     private val secours = File(dossier, "koalastudio.ancien.json")
     private val vignettes = File(ctx.filesDir, "vignettes")
 
-    fun fichier(v: Video) = File(dossier, v.fichier)
+    fun fichier(v: Video) = trouver(v.fichier)
 
-    /** Lit le carnet et ajoute les vidéos déposées à la main dans le dossier. */
+    /** Un fichier pas encore déménagé (manque de place, par exemple) reste utilisable là où il est. */
+    fun trouver(nom: String): File {
+        val f = File(dossier, nom)
+        if (f.exists() || ancien == null) return f
+        return File(ancien, nom).takeIf { it.exists() } ?: f
+    }
+
+    private var menage = false
+
+    /** Enlève les copies interrompues par un arrêt de l'appli. */
+    private fun menage() {
+        if (menage) return
+        menage = true
+        dossier.listFiles { f -> f.name.endsWith(".part") }?.forEach { it.delete() }
+    }
+
+    private val anciensCarnets = listOf("koalastudio.json", "koalastudio.ancien.json").map { File(ancien ?: dossier, it) }
+    private fun anciensFichiers(): List<File> = ancien?.listFiles { f -> f.isFile && !f.name.startsWith(".") && (f.extension.lowercase() in VIDEOS || f.extension.equals("zip", true)) }.orEmpty().toList()
+    fun aDemenager() = ancien != null && (anciensCarnets.any { it.exists() } || anciensFichiers().isNotEmpty())
+
+    /** Déplace tout l'ancien dossier. Chaque fichier n'est effacé qu'une fois sa copie complète ; interrompu, ça reprend au lancement suivant. */
+    fun demenager(avance: (Float) -> Unit = {}) {
+        val vieux = ancien ?: return
+        dossier.mkdirs()
+        anciensCarnets.firstNotNullOfOrNull { lire(it) }?.let { a ->
+            val n = lire(carnet) ?: lire(secours)
+            enregistrer(if (n == null) a else n.copy(videos = n.videos + a.videos.filter { v -> n.videos.none { it.id == v.id } }))
+        }
+        val l = anciensFichiers()
+        val total = l.sumOf { it.length() }.coerceAtLeast(1)
+        var fait = 0L
+        for (f in l) {
+            val but = File(dossier, f.name)
+            // Même nom et même taille : déjà copié lors d'un déménagement interrompu
+            if (but.exists() && but.length() == f.length()) fait += f.length()
+            else {
+                val part = File(dossier, ".${UUID.randomUUID()}.part")
+                try {
+                    f.inputStream().use { e ->
+                        part.outputStream().use { s ->
+                            val b = ByteArray(256 * 1024)
+                            while (true) {
+                                val n = e.read(b)
+                                if (n < 0) break
+                                s.write(b, 0, n); fait += n
+                                avance((fait.toFloat() / total).coerceAtMost(1f))
+                            }
+                            s.fd.sync()
+                        }
+                    }
+                    check(part.length() == f.length()) { "Copie incomplète" }
+                    check(part.renameTo(if (but.exists()) Noms.libre(dossier, f.name) else but)) { "Copie impossible" }
+                } finally { part.delete() }
+            }
+            f.delete()
+        }
+        anciensCarnets.forEach { it.delete() }
+        vieux.listFiles { f -> f.name.endsWith(".part") || f.name == "koalastudio.json.tmp" }?.forEach { it.delete() }
+        vieux.delete()
+    }
+
+    /** Lit le carnet et ajoute les vidéos du dossier qu'il ne connaît pas. */
     fun charger(): Contenu {
         dossier.mkdirs()
+        menage()
         val lu = lire(carnet) ?: lire(secours) ?: Contenu()
         val connus = lu.videos.map { it.fichier }.toSet()
         val nouveaux = dossier.listFiles { f -> f.isFile && f.extension.lowercase() in VIDEOS && f.name !in connus }.orEmpty()

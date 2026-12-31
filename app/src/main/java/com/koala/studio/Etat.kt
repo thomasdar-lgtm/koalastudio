@@ -36,10 +36,12 @@ object Acces {
 }
 
 class Etat(private val ctx: Context, private val scope: CoroutineScope) {
-    val stock = Stock(ctx, File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Koalastudio"))
+    val stock = Stock(ctx, File(ctx.filesDir, "videos"), File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Koalastudio"))
     val maj = UpdateState()
 
-    var acces by mutableStateOf(Acces.ok())
+    /** L'autorisation ne sert plus qu'à vider l'ancien dossier public : sans lui, rien à demander. */
+    private fun accesUtile() = Acces.ok() || stock.ancien?.exists() != true
+    var acces by mutableStateOf(accesUtile())
     var charge by mutableStateOf(false)
     var contenu by mutableStateOf(Contenu(idees = emptyList()))
     var onglet by mutableStateOf(0)
@@ -63,14 +65,23 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
     val videos get() = contenu.videos.filter { it.id in presentes }
 
     fun reprendre() {
-        acces = Acces.ok()
+        acces = accesUtile()
         if (!acces || occupe != null) return
         val avant = contenu
         scope.launch {
+            if (Acces.ok() && withContext(Dispatchers.IO) { stock.aDemenager() }) {
+                occupe = "Rangement de tes vidéos dans l'appli…"; avance = null
+                val noms = stock.ancien?.listFiles().orEmpty().map { it.path }.toTypedArray()
+                runCatching { withContext(Dispatchers.IO) { stock.demenager { avance = it } } }
+                    .onFailure { toast(ctx, "Des vidéos n'ont pas pu être rangées dans l'appli : libère de la place, puis relance Koalastudio") }
+                // La galerie oublie les fichiers partis
+                if (noms.isNotEmpty()) MediaScannerConnection.scanFile(ctx, noms, null, null)
+                occupe = null; avance = null
+            }
             val r = runCatching { withContext(Dispatchers.IO) { stock.charger().let { c -> c to existants(c) } } }
             // Si quelque chose a été modifié pendant la lecture, c'est la version à l'écran qui compte
             r.onSuccess { (c, p) -> if (contenu === avant) { contenu = c; presentes = p }; charge = true }
-                .onFailure { toast(ctx, "Impossible de lire le dossier Movies/Koalastudio") }
+                .onFailure { toast(ctx, "Impossible de lire tes vidéos") }
             if (r.isSuccess && attente.isNotEmpty()) { val l = attente; attente = emptyList(); recevoir(l) }
             if (r.isSuccess && !banqueLue) { banqueLue = true; Banque.lire()?.let { d -> val f = Banque.fusionner(contenu.idees, d); if (f != contenu.idees) changer { it.copy(idees = f) } } }
         }
@@ -119,8 +130,15 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
                     }
                 }.getOrNull()
                 if (v == null) { rates++; continue }
-                scanner(v)
                 val ancienne = v.episode?.let { e -> videos.find { it.episode == e } }
+                // Épisode dont le fichier avait été effacé du téléphone : on retrouve sa fiche (titre, description, date de publication)
+                val perdue = if (ancienne != null) null else v.episode?.let { e -> contenu.videos.filter { it.episode == e }.let { l -> l.find { it.publiee != null } ?: l.firstOrNull() } }
+                if (perdue != null) {
+                    val retrouvee = perdue.avec(v)
+                    changer { c -> c.copy(videos = c.videos.map { if (it.id == perdue.id) retrouvee else it }) }
+                    derniere = retrouvee
+                    continue
+                }
                 changer { it.copy(videos = listOf(v) + it.videos) }
                 if (ancienne != null && l.size == 1) doublon = ancienne to v
                 derniere = v
@@ -138,11 +156,11 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
         val vieux = stock.fichier(ancienne)
         changer { c ->
             c.copy(videos = c.videos.filter { it.id != nouvelle.id }.map {
-                if (it.id == ancienne.id) it.copy(fichier = nouvelle.fichier, version = nouvelle.version, dureeMs = nouvelle.dureeMs, octets = nouvelle.octets, vignetteMs = nouvelle.vignetteMs, ajout = nouvelle.ajout)
+                if (it.id == ancienne.id) it.avec(nouvelle)
                 else it
             })
         }
-        if (vieux.delete()) MediaScannerConnection.scanFile(ctx, arrayOf(vieux.path), null, null)
+        vieux.delete()
         onglet = 0; ouverte = ancienne.id
     }
 
@@ -150,7 +168,6 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
         ouverte = null
         val f = stock.fichier(v)
         if (f.exists() && !f.delete()) { toast(ctx, "Suppression impossible"); return }
-        MediaScannerConnection.scanFile(ctx, arrayOf(f.path), null, null)
         stock.effacerVignette(v)
         changer { c -> c.copy(videos = c.videos.filter { it.id != v.id }) }
         nettoyerSources(v.sources)
@@ -172,10 +189,11 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
 
     /** Efface un .zip quand plus aucune vidéo ne s'en sert. */
     private fun nettoyerSources(nom: String?) {
-        if (nom != null && contenu.videos.none { it.sources == nom }) File(stock.dossier, nom).delete()
+        if (nom != null && contenu.videos.none { it.sources == nom }) stock.trouver(nom).delete()
     }
 
-    private fun scanner(v: Video) = MediaScannerConnection.scanFile(ctx, arrayOf(stock.fichier(v).path), arrayOf("video/*"), null)
+    /** Même fiche, nouveau fichier. */
+    private fun Video.avec(n: Video) = copy(fichier = n.fichier, version = n.version, dureeMs = n.dureeMs, octets = n.octets, vignetteMs = n.vignetteMs, ajout = n.ajout)
 
     fun copier(v: Video) {
         ctx.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Description", v.description))
@@ -195,10 +213,10 @@ class Etat(private val ctx: Context, private val scope: CoroutineScope) {
         partager(stock.fichier(v), "video/mp4")
     }
 
-    fun partagerSources(v: Video) { v.sources?.let { partager(File(stock.dossier, it), "application/zip") } }
+    fun partagerSources(v: Video) { v.sources?.let { partager(stock.trouver(it), "application/zip") } }
 
     private fun partager(f: File, type: String) {
-        if (!f.exists()) { toast(ctx, "Ce fichier n'est plus dans le dossier"); return }
+        if (!f.exists()) { toast(ctx, "Ce fichier n'est plus dans l'appli"); return }
         runCatching { ctx.startActivity(Intent.createChooser(envoi(f, type), null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             .onFailure { toast(ctx, "Partage impossible") }
     }

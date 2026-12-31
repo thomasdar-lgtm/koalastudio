@@ -31,7 +31,40 @@ class EssaisTest {
     fun vider() {
         Acces.essai = true
         dossier = Etat(ctx, kotlinx.coroutines.MainScope()).stock.dossier
-        dossier.deleteRecursively(); dossier.mkdirs()
+        dossier.deleteRecursively(); dossier.mkdirs(); ancien.deleteRecursively()
+    }
+    private val ancien get() = Etat(ctx, kotlinx.coroutines.MainScope()).stock.ancien!!
+
+    @Test
+    fun stockagePrive() { assertTrue(dossier.path.startsWith(ctx.filesDir.path)) }
+
+    @Test
+    fun demenagement() {
+        // Une installation 1.0.x : vidéos, sources et carnet dans le dossier public
+        ancien.mkdirs()
+        val vieux = Stock(ctx, ancien)
+        File(ancien, "Episode_3_Brique_de_lait_v1.mp4").writeBytes(ByteArray(600_000) { (it % 91).toByte() })
+        File(ancien, "Episode_2_Atari_v4.mp4").writeBytes(ByteArray(5000) { 7 }); File(ancien, "s.zip").writeText("zip")
+        val c = vieux.charger().let { c -> c.copy(videos = c.videos.map { it.copy(titre = "T${it.episode}", publiee = 9, sources = "s.zip") }) }
+        vieux.enregistrer(c)
+        // Déménagement précédent interrompu : une copie complète, une à moitié écrite
+        File(ancien, "Episode_2_Atari_v4.mp4").copyTo(File(dossier, "Episode_2_Atari_v4.mp4")); File(dossier, ".x.part").writeText("bout")
+        ecran { e ->
+            assertEquals(c.videos.toSet(), e.videos.toSet())
+            assertEquals(600_000L, File(dossier, "Episode_3_Brique_de_lait_v1.mp4").length()); assertTrue(File(dossier, "s.zip").exists())
+            assertFalse(ancien.exists()); assertNull(e.occupe)
+            assertFalse(dossier.listFiles()!!.any { it.name.endsWith(".part") })
+        }
+    }
+
+    @Test
+    fun ficheRetrouvee() {
+        val f = video("Episode_3_Brique_de_lait_v1.mp4")
+        val s = Stock(ctx, dossier); val c = s.charger()
+        s.enregistrer(c.copy(videos = c.videos.map { it.copy(titre = "Mon titre", publiee = 5) })); f.delete()
+        val src = File(ctx.cacheDir, "Episode_3_Brique_de_lait_v2.mp4").apply { writeBytes(ByteArray(4000) { 2 }) }
+        ecran { e -> assertTrue(e.videos.isEmpty()); e.recevoir(listOf(Uri.fromFile(src))) }
+        ecran { e -> val v = e.videos.single(); assertEquals("Mon titre", v.titre); assertEquals(5L, v.publiee); assertEquals(2, v.version) }
     }
 
     private fun video(nom: String, fiche: String? = null) = File(dossier, nom).apply { writeBytes(ByteArray(3000) { 1 } + (fiche?.let { (Fiche.MARQUE + it).toByteArray() } ?: ByteArray(0))) }
@@ -127,5 +160,5 @@ class EssaisTest {
     @Test fun ecranIdees() { ecran("3-idees") { it.onglet = 1 } }
     @Test fun ecranPublie() { exemple(); ecran("4-publiees") { e -> e.modifier(e.videos.last().id) { it.copy(publiee = 1_797_700_000_000) } } }
     @Test fun ecranVide() { ecran("5-vide") {} }
-    @Test fun ecranAcces() { Acces.essai = false; ecran("6-acces") {} }
+    @Test fun ecranAcces() { Acces.essai = false; ancien.mkdirs(); ecran("6-acces") {} }
 }
