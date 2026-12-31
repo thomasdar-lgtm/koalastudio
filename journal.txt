@@ -1,0 +1,69 @@
+root adb: unable to connect for root: closed
+Android 15 installation 1.0.3 Performing Streamed Install
+Success
+partage Episode_5_Ancienne_v1.mp4 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+touche Publiée
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'Ancienne', '0:06 · 120 Ko · v1', 'Publiée le 31 décembre', 'À publier', 'Publiée', 'Description', "Touche ici pour l'écrire", 'Fichiers sources', 'Touche pour ajouter le fichier .zip', 'Envoyer vers TikTok']
+  avant : total 200
+-rw-rw---- 1 u0_a196 media_rw 123273 2026-12-31 17:19 Episode_5_Ancienne_v1.mp4
+-rw-rw---- 1 u0_a196 media_rw  28950 2026-12-31 17:19 koalastudio.ancien.json
+-rw-rw---- 1 u0_a196 media_rw  28979 2026-12-31 17:19 koalastudio.json
+mise a jour Performing Streamed Install
+Success
+   ['Koalastudio', 'Ajouter une vidéo', 'À publier', '0', 'Ajouter&#10;une vidéo', 'Publiées', '1', '0:06', 'Ancienne', 'Le 31 décembre', 'Vidéos', 'Idées']
+  dossier : total 180
+drwx------ 2 u0_a209 u0_a209   4096 2026-12-31 17:19 .
+drwxrwx--x 4 u0_a209 u0_a209   4096 2026-12-31 17:19 ..
+-rw------- 1 u0_a209 u0_a209 123273 2026-12-31 17:19 Episode_5_Ancienne_v1.mp4
+-rw------- 1 u0_a209 u0_a209  28979 2026-12-31 17:19 koalastudio.json
+  ancien dossier : ls: /sdcard/Movies/Koalastudio: No such file or directory
+GRAND NETTOYAGE 
+   ['Koalastudio', 'Ajouter une vidéo', 'À publier', '0', 'Ajouter&#10;une vidéo', 'Publiées', '1', '0:06', 'Ancienne', 'Le 31 décembre', 'Vidéos', 'Idées']
+touche Lire la vidéo
+touche Retour
+partage Episode_9_Mire_v1.mp4 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:07 · 6 Mo · v1', 'Ajoutée le 31 décembre', 'À publier', 'Publiée', 'Description', 'Une description avec accents éàü #essai', 'Copier la description', 'Fichiers sources', 'Touche pour ajouter le fichier .zip', 'Envoyer vers TikTok']
+  dossier : total 6028
+drwx------ 2 u0_a209 u0_a209    4096 2026-12-31 17:20 .
+drwxrwx--x 4 u0_a209 u0_a209    4096 2026-12-31 17:19 ..
+-rw------- 1 u0_a209 u0_a209  123273 2026-12-31 17:19 Episode_5_Ancienne_v1.mp4
+-rw------- 1 u0_a209 u0_a209 5946672 2026-12-31 17:20 Episode_9_Mire_v1.mp4
+-rw------- 1 u0_a209 u0_a209   28979 2026-12-31 17:19 koalastudio.ancien.json
+-rw------- 1 u0_a209 u0_a209   29296 2026-12-31 17:20 koalastudio.json
+touche Lire la vidéo
+partage Sources_test.zip Warning: Activity not started, intent has been delivered to currently running top-most instance.
+touche La mire de test
+touche Ajouter
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:07 · 6 Mo · v1', 'Ajoutée le 31 décembre', 'À publier', 'Publiée', 'Description', 'Une description avec accents éàü #essai', 'Copier la description', 'Fichiers sources', 'À renvoyer à Claude pour corriger la vidéo', '1 Ko', 'Envoyer vers TikTok']
+partage Episode_9_Mire_v2.mp4 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+touche Remplacer
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:08 · 6 Mo · v2', 'Ajoutée le 31 décembre', 'À publier', 'Publiée', 'Description', 'Une description avec accents éàü #essai', 'Copier la description', 'Fichiers sources', 'À renvoyer à Claude pour corriger la vidéo', '1 Ko', 'Envoyer vers TikTok']
+  dossier : total 6868
+drwx------ 2 u0_a209 u0_a209    4096 2026-12-31 17:21 .
+drwxrwx--x 4 u0_a209 u0_a209    4096 2026-12-31 17:19 ..
+-rw------- 1 u0_a209 u0_a209  123273 2026-12-31 17:19 Episode_5_Ancienne_v1.mp4
+-rw------- 1 u0_a209 u0_a209 6795436 2026-12-31 17:21 Episode_9_Mire_v2.mp4
+-rw------- 1 u0_a209 u0_a209     164 2026-12-31 17:21 Sources_test.zip
+-rw------- 1 u0_a209 u0_a209   29594 2026-12-31 17:21 koalastudio.ancien.json
+-rw------- 1 u0_a209 u0_a209   29330 2026-12-31 17:21 koalastudio.json
+touche Publiée
+   ['Retour', 'Renommer ou supprimer', 'Lire la vidéo', 'La mire de test', '0:08 · 6 Mo · v2', 'Publiée le 31 décembre']
+touche Envoyer vers TikTok
+   ['Sharing 1 file', 'Episode_9_Mire_v2.mp4', 'No recommended people to share with', 'Quick Share', 'Koalastudio', 'Drive', 'Maps', 'Add to Maps', 'Messages']
+partage Episode_3_Brique_de_lait_v1.mp4 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+touche Retour
+touche Ajouter une vidéo
+touche Idées
+   ['Koalastudio', 'Ajouter une idée', 'Proposées par Claude', '36', 'Le feu qui passe au vert', "« Tu vois ce rectangle découpé dans le bitume ? C'est lui qui fait passer le feu au vert. »", 'Garder', 'Écarter', 'Le radar et sa marge', "« Flashé à 55 au lieu de 50… et pas d'amende. »", 'Garder', 'Écarter', 'Ton compteur de vitesse te ment', '« À 130 au compteur, tu roules sûrement moins vite. »', 'Garder', 'Écarter', 'Le vol de voiture par relais', '« Ta voiture peut être ouverte pendant que ta clé dort dans ta cuisine. »', 'Garder', 'Écarter']
+touche Le feu qui passe au vert
+   ['Retour aux idées', 'Proposée par Claude', "Plus d'options", 'Le feu qui passe au vert', "« Tu vois ce rectangle découpé dans le bitume ? C'est lui qui fait passer le feu au vert. »", "À L'IMAGE", "Une voiture s'arrête au feu rouge. On passe sous le bitume : une boucle de fil enterrée sent le métal de la voiture et prévient le feu.", 'POURQUOI ÇA ACCROCHE', "Tous les conducteurs ont vu ces traits dans la route sans savoir ce que c'est. On l'envoie à un pote qui râle toujours au rouge.", 'À VÉRIFIER', 'Usage de ces boucles aux feux en France', "Ce qu'elles détectent exactement (métal, vélo, moto)", 'Autres détecteurs utilisés (caméras, radars)', 'Monter celle-ci', 'Garder', 'Écarter', '« Monter celle-ci » copie le message à coller dans Claude']
+touche Garder
+touche Monter celle-ci
+touche Ajouter une idée
+desinstallation en gardant les donnees, reinstallation Success Performing Streamed Install
+Success
+   ['Koalastudio', 'Ajouter une vidéo', 'À publier', '1', '1:12', 'La brique de lait', 'Ajouter&#10;une vidéo', 'Publiées', '2', '0:08', 'La mire de test', 'Le 31 décembre', '0:06', 'Ancienne', 'Le 31 décembre', 'Vidéos', 'Idées']
+installation neuve, sans autorisation Success Performing Streamed Install
+Success
+   ['Koalastudio', 'Ajouter une vidéo', 'À publier', '0', 'Ajouter&#10;une vidéo', 'Vidéos', 'Idées']
+plantages : aucun
