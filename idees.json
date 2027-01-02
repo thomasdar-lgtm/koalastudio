@@ -519,6 +519,17 @@
     "Fait : ville de Bayonne, Chroniques gasconnes"
    ],
    "etat": "FAITE"
+  },
+  {
+   "id": "c34",
+   "titre": "Déplacer un immeuble avec ses habitants",
+   "accroche": "Tu dois déplacer cet immeuble. Et il y a des gens dedans.",
+   "image": "Un immeuble coupé en deux roule sur des rails, ses habitants boivent leur café au balcon.",
+   "pourquoi": "Histoire vraie (Alba Iulia, Roumanie, 1987), racontée problème par problème.",
+   "verifier": [
+    "Fait : Radio Roumanie, Alba24, AFP, Le Petit Journal"
+   ],
+   "etat": "FAITE"
   }
  ]
 }
